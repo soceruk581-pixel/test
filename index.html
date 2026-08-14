@@ -1,0 +1,601 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>ردیت ساده</title>
+  <style>
+    :root {
+      --bg: #0f1113;
+      --bg-elev: #1a1c1e;
+      --bg-hover: #242628;
+      --border: #343536;
+      --text: #d7dadc;
+      --muted: #818384;
+      --orange: #ff4500;
+      --orange-hover: #ff5414;
+      --upvote: #ff8b60;
+      --downvote: #9494ff;
+      --link: #4fbcff;
+      --radius: 8px;
+      --shadow: 0 2px 10px rgba(0, 0, 0, 0.35);
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Tahoma, "Segoe UI", system-ui, sans-serif;
+      background: var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    a { color: inherit; text-decoration: none; }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 20;
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      padding: 8px 16px;
+      background: var(--bg-elev);
+      border-bottom: 1px solid var(--border);
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      font-weight: 700;
+      font-size: 18px;
+      white-space: nowrap;
+      cursor: pointer;
+    }
+
+    .logo-mark {
+      width: 32px;
+      height: 32px;
+      border-radius: 50%;
+      background: var(--orange);
+      display: grid;
+      place-items: center;
+      color: #fff;
+      font-size: 18px;
+      font-weight: 900;
+    }
+
+    .search {
+      flex: 1;
+      max-width: 640px;
+    }
+
+    .search input {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 20px;
+      padding: 9px 16px;
+      font-size: 14px;
+      outline: none;
+    }
+
+    .search input:focus { border-color: var(--text); }
+
+    .header-actions { display: flex; gap: 8px; margin-right: auto; }
+
+    button, .btn {
+      border: 0;
+      cursor: pointer;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    .btn-primary {
+      background: var(--orange);
+      color: #fff;
+      border-radius: 20px;
+      padding: 8px 16px;
+      font-weight: 700;
+    }
+
+    .btn-primary:hover { background: var(--orange-hover); }
+
+    .btn-ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--border);
+      border-radius: 20px;
+      padding: 8px 16px;
+    }
+
+    .btn-ghost:hover { background: var(--bg-hover); }
+
+    .layout {
+      display: grid;
+      grid-template-columns: minmax(0, 1fr) 300px;
+      gap: 24px;
+      max-width: 1100px;
+      margin: 20px auto;
+      padding: 0 16px 40px;
+    }
+
+    .card {
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: var(--radius);
+    }
+
+    .post {
+      display: grid;
+      grid-template-columns: 40px 1fr;
+      overflow: hidden;
+    }
+
+    .post + .post { margin-top: 10px; }
+
+    .post:hover { border-color: #555; }
+
+    .votes {
+      background: #161718;
+      display: flex;
+      flex-direction: column;
+      align-items: center;
+      padding: 8px 0;
+      gap: 2px;
+    }
+
+    .vote {
+      background: transparent;
+      color: var(--muted);
+      width: 28px;
+      height: 28px;
+      border-radius: 4px;
+      font-size: 16px;
+      line-height: 1;
+    }
+
+    .vote:hover { background: var(--bg-hover); }
+    .vote.up.active { color: var(--upvote); }
+    .vote.down.active { color: var(--downvote); }
+    .score { font-size: 12px; font-weight: 700; }
+
+    .post-body { padding: 10px 12px 12px; }
+    .meta { color: var(--muted); font-size: 12px; margin-bottom: 6px; }
+    .community { color: var(--text); font-weight: 700; cursor: pointer; }
+    .community:hover { text-decoration: underline; }
+    .title {
+      font-size: 18px;
+      font-weight: 700;
+      line-height: 1.4;
+      margin-bottom: 8px;
+      cursor: pointer;
+    }
+    .title:hover { color: #fff; }
+    .content { color: var(--muted); font-size: 14px; line-height: 1.7; white-space: pre-wrap; }
+    .actions { display: flex; gap: 8px; margin-top: 10px; }
+    .chip {
+      background: transparent;
+      color: var(--muted);
+      border-radius: 4px;
+      padding: 6px 8px;
+      font-size: 12px;
+      font-weight: 700;
+    }
+    .chip:hover { background: var(--bg-hover); }
+
+    .sidebar .card { padding: 14px; margin-bottom: 12px; }
+    .sidebar h3 { font-size: 14px; margin-bottom: 10px; }
+    .community-row {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 8px 0;
+      border-top: 1px solid var(--border);
+      cursor: pointer;
+      font-size: 13px;
+    }
+    .community-row:first-of-type { border-top: 0; }
+    .about p { color: var(--muted); font-size: 13px; line-height: 1.7; }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 48px 16px;
+    }
+
+    .modal-backdrop {
+      position: fixed;
+      inset: 0;
+      background: rgba(0, 0, 0, 0.65);
+      display: none;
+      align-items: center;
+      justify-content: center;
+      z-index: 40;
+      padding: 16px;
+    }
+
+    .modal-backdrop.open { display: flex; }
+
+    .modal {
+      width: min(560px, 100%);
+      background: var(--bg-elev);
+      border: 1px solid var(--border);
+      border-radius: 12px;
+      padding: 20px;
+      box-shadow: var(--shadow);
+    }
+
+    .modal h2 { margin-bottom: 16px; font-size: 20px; }
+
+    label { display: block; font-size: 13px; margin: 10px 0 6px; color: var(--muted); }
+
+    input[type="text"], textarea, select {
+      width: 100%;
+      background: var(--bg);
+      border: 1px solid var(--border);
+      color: var(--text);
+      border-radius: 6px;
+      padding: 10px 12px;
+      font-family: inherit;
+      font-size: 14px;
+    }
+
+    textarea { min-height: 120px; resize: vertical; }
+
+    .modal-actions { display: flex; justify-content: flex-start; gap: 8px; margin-top: 16px; }
+
+    .comments { margin-top: 16px; }
+    .comment {
+      border-right: 2px solid var(--border);
+      padding: 8px 12px 8px 0;
+      margin-top: 10px;
+    }
+    .comment .meta { margin-bottom: 4px; }
+    .comment p { font-size: 14px; line-height: 1.6; }
+
+    .comment-form { display: flex; flex-direction: column; gap: 8px; margin-top: 12px; }
+
+    .back {
+      color: var(--link);
+      background: transparent;
+      margin-bottom: 12px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 860px) {
+      .layout { grid-template-columns: 1fr; }
+      .sidebar { order: -1; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="logo" id="homeBtn">
+      <div class="logo-mark">ر</div>
+      رِدیت ساده
+    </div>
+    <div class="search">
+      <input id="searchInput" type="search" placeholder="جستجو در پست‌ها..." />
+    </div>
+    <div class="header-actions">
+      <button class="btn-ghost" id="homeNav">خانه</button>
+      <button class="btn-primary" id="newPostBtn">پست جدید</button>
+    </div>
+  </header>
+
+  <main class="layout">
+    <section id="feed"></section>
+    <aside class="sidebar">
+      <div class="card about">
+        <h3>درباره</h3>
+        <p>یک رِدیت خیلی ساده برای پست، رأی و نظر. داده‌ها در مرورگر شما ذخیره می‌شوند.</p>
+      </div>
+      <div class="card">
+        <h3>انجمن‌ها</h3>
+        <div id="communities"></div>
+      </div>
+    </aside>
+  </main>
+
+  <div class="modal-backdrop" id="modal">
+    <form class="modal" id="postForm">
+      <h2>پست جدید</h2>
+      <label for="postCommunity">انجمن</label>
+      <select id="postCommunity"></select>
+      <label for="postTitle">عنوان</label>
+      <input id="postTitle" type="text" required maxlength="180" />
+      <label for="postBody">متن</label>
+      <textarea id="postBody" required></textarea>
+      <div class="modal-actions">
+        <button class="btn-primary" type="submit">انتشار</button>
+        <button class="btn-ghost" type="button" id="cancelPost">انصراف</button>
+      </div>
+    </form>
+  </div>
+
+  <script>
+    const COMMUNITIES = [
+      { id: "عمومی", desc: "گفت‌وگوی آزاد" },
+      { id: "تکنولوژی", desc: "نرم‌افزار و گجت" },
+      { id: "علم", desc: "دانستنی‌ها" },
+      { id: "ورزش", desc: "مسابقات و تیم‌ها" }
+    ];
+
+    const SEED = [
+      {
+        id: "p1",
+        community: "تکنولوژی",
+        title: "بهترین ادیتور کد برای شروع برنامه‌نویسی چیه؟",
+        body: "می‌خوام کدنویسی رو شروع کنم. VS Code، Cursor یا چیز دیگه؟ تجربه‌هاتون چیه؟",
+        author: "علی",
+        createdAt: Date.now() - 1000 * 60 * 40,
+        score: 12,
+        vote: 0,
+        comments: [
+          { id: "c1", author: "سارا", body: "VS Code برای شروع عالیه، افزونه‌هاش زیاده.", createdAt: Date.now() - 1000 * 60 * 20 }
+        ]
+      },
+      {
+        id: "p2",
+        community: "علم",
+        title: "چرا آسمان آبیه؟",
+        body: "توضیح ساده می‌خوام که به بچه‌ها هم بشه گفت.",
+        author: "نیما",
+        createdAt: Date.now() - 1000 * 60 * 180,
+        score: 31,
+        vote: 0,
+        comments: []
+      },
+      {
+        id: "p3",
+        community: "ورزش",
+        title: "بازی امشب رو دیدید؟",
+        body: "نیمه دوم خیلی هیجان‌انگیز بود. گل آخر رو از چه زاویه‌ای زدن؟",
+        author: "مریم",
+        createdAt: Date.now() - 1000 * 60 * 15,
+        score: 7,
+        vote: 0,
+        comments: [
+          { id: "c2", author: "رضا", body: "از سمت راست محوطه جریمه بود، عالی بود.", createdAt: Date.now() - 1000 * 60 * 8 }
+        ]
+      }
+    ];
+
+    const store = {
+      load() {
+        try {
+          const raw = localStorage.getItem("simple-reddit");
+          if (raw) return JSON.parse(raw);
+        } catch (_) {}
+        return { posts: SEED };
+      },
+      save(state) {
+        localStorage.setItem("simple-reddit", JSON.stringify(state));
+      }
+    };
+
+    const state = store.load();
+    const ui = { view: "feed", community: null, postId: null, query: "" };
+
+    const $ = (id) => document.getElementById(id);
+
+    function uid(prefix) {
+      return prefix + Math.random().toString(36).slice(2, 9);
+    }
+
+    function timeAgo(ts) {
+      const mins = Math.max(1, Math.round((Date.now() - ts) / 60000));
+      if (mins < 60) return mins + " دقیقه پیش";
+      const hours = Math.round(mins / 60);
+      if (hours < 24) return hours + " ساعت پیش";
+      return Math.round(hours / 24) + " روز پیش";
+    }
+
+    function filteredPosts() {
+      return state.posts
+        .filter((p) => !ui.community || p.community === ui.community)
+        .filter((p) => {
+          if (!ui.query) return true;
+          const q = ui.query.toLowerCase();
+          return (p.title + " " + p.body).toLowerCase().includes(q);
+        })
+        .sort((a, b) => b.score - a.score || b.createdAt - a.createdAt);
+    }
+
+    function vote(post, dir) {
+      if (post.vote === dir) {
+        post.score -= dir;
+        post.vote = 0;
+      } else {
+        post.score += dir - post.vote;
+        post.vote = dir;
+      }
+      store.save(state);
+      render();
+    }
+
+    function openPost(id) {
+      ui.view = "post";
+      ui.postId = id;
+      render();
+    }
+
+    function renderCommunities() {
+      $("communities").innerHTML = COMMUNITIES.map((c) => `
+        <div class="community-row" data-community="${c.id}">
+          <strong>ر/${c.id}</strong>
+          <span>${c.desc}</span>
+        </div>
+      `).join("");
+      $("postCommunity").innerHTML = COMMUNITIES.map(
+        (c) => `<option value="${c.id}">ر/${c.id}</option>`
+      ).join("");
+    }
+
+    function voteCol(post) {
+      return `
+        <div class="votes">
+          <button class="vote up ${post.vote === 1 ? "active" : ""}" data-vote="1" data-id="${post.id}">▲</button>
+          <div class="score">${post.score}</div>
+          <button class="vote down ${post.vote === -1 ? "active" : ""}" data-vote="-1" data-id="${post.id}">▼</button>
+        </div>
+      `;
+    }
+
+    function postCard(post, full) {
+      return `
+        <article class="card post" data-open="${post.id}">
+          ${voteCol(post)}
+          <div class="post-body">
+            <div class="meta">
+              <span class="community" data-community="${post.community}">ر/${post.community}</span>
+              • توسط ${post.author} • ${timeAgo(post.createdAt)}
+            </div>
+            <h2 class="title" data-open="${post.id}">${escapeHtml(post.title)}</h2>
+            <div class="content">${escapeHtml(full ? post.body : post.body.slice(0, 180))}${!full && post.body.length > 180 ? "…" : ""}</div>
+            <div class="actions">
+              <button class="chip" data-open="${post.id}">💬 ${post.comments.length} نظر</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderFeed() {
+      const posts = filteredPosts();
+      const heading = ui.community ? `<h2 style="margin-bottom:12px">ر/${ui.community}</h2>` : "";
+      if (!posts.length) {
+        $("feed").innerHTML = heading + `<div class="card empty">پستی پیدا نشد.</div>`;
+        return;
+      }
+      $("feed").innerHTML = heading + posts.map((p) => postCard(p, false)).join("");
+    }
+
+    function renderPost() {
+      const post = state.posts.find((p) => p.id === ui.postId);
+      if (!post) {
+        ui.view = "feed";
+        renderFeed();
+        return;
+      }
+      const comments = post.comments.map((c) => `
+        <div class="comment">
+          <div class="meta">${escapeHtml(c.author)} • ${timeAgo(c.createdAt)}</div>
+          <p>${escapeHtml(c.body)}</p>
+        </div>
+      `).join("") || `<p class="empty">هنوز نظری نیست. اول شما بنویسید.</p>`;
+
+      $("feed").innerHTML = `
+        <button class="back" id="backBtn">← بازگشت به خانه</button>
+        ${postCard(post, true)}
+        <div class="card" style="padding:14px;margin-top:12px">
+          <h3>نظرها</h3>
+          <form class="comment-form" id="commentForm">
+            <textarea id="commentBody" placeholder="نظر خود را بنویسید..." required></textarea>
+            <button class="btn-primary" type="submit">ارسال نظر</button>
+          </form>
+          <div class="comments">${comments}</div>
+        </div>
+      `;
+    }
+
+    function render() {
+      if (ui.view === "post") renderPost();
+      else renderFeed();
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    document.addEventListener("click", (e) => {
+      const voteBtn = e.target.closest("[data-vote]");
+      if (voteBtn) {
+        const post = state.posts.find((p) => p.id === voteBtn.dataset.id);
+        if (post) vote(post, Number(voteBtn.dataset.vote));
+        e.stopPropagation();
+        return;
+      }
+      const community = e.target.closest("[data-community]");
+      if (community) {
+        ui.view = "feed";
+        ui.community = community.dataset.community;
+        ui.postId = null;
+        render();
+        return;
+      }
+      const open = e.target.closest("[data-open]");
+      if (open) openPost(open.dataset.open);
+    });
+
+    $("homeBtn").onclick = $("homeNav").onclick = () => {
+      ui.view = "feed";
+      ui.community = null;
+      ui.postId = null;
+      $("searchInput").value = "";
+      ui.query = "";
+      render();
+    };
+
+    $("searchInput").addEventListener("input", (e) => {
+      ui.query = e.target.value.trim();
+      ui.view = "feed";
+      render();
+    });
+
+    $("newPostBtn").onclick = () => $("modal").classList.add("open");
+    $("cancelPost").onclick = () => $("modal").classList.remove("open");
+    $("modal").addEventListener("click", (e) => {
+      if (e.target === $("modal")) $("modal").classList.remove("open");
+    });
+
+    $("postForm").addEventListener("submit", (e) => {
+      e.preventDefault();
+      const post = {
+        id: uid("p"),
+        community: $("postCommunity").value,
+        title: $("postTitle").value.trim(),
+        body: $("postBody").value.trim(),
+        author: "شما",
+        createdAt: Date.now(),
+        score: 1,
+        vote: 1,
+        comments: []
+      };
+      state.posts.unshift(post);
+      store.save(state);
+      $("postForm").reset();
+      $("modal").classList.remove("open");
+      ui.view = "post";
+      ui.postId = post.id;
+      render();
+    });
+
+    document.addEventListener("submit", (e) => {
+      if (e.target.id !== "commentForm") return;
+      e.preventDefault();
+      const post = state.posts.find((p) => p.id === ui.postId);
+      const body = $("commentBody").value.trim();
+      if (!post || !body) return;
+      post.comments.push({
+        id: uid("c"),
+        author: "شما",
+        body,
+        createdAt: Date.now()
+      });
+      store.save(state);
+      render();
+    });
+
+    renderCommunities();
+    render();
+  </script>
+</body>
+</html>
