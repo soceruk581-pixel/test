@@ -451,7 +451,7 @@
   <main class="wrap" id="app"></main>
 
   <footer>
-    <div class="wrap">لایسنس‌یار — فروش لایسنس ابزارهای هوش مصنوعی. این نسخه نمایشی است و پرداخت واقعی انجام نمی‌شود.</div>
+    <div class="wrap">لایسنس‌یار — فروش لایسنس ابزارهای هوش مصنوعی. پرداخت نمایشی است. پنل مدیریت: پورت ۳۰۰۱</div>
   </footer>
 
   <div class="drawer-bg" id="drawerBg"></div>
@@ -467,8 +467,6 @@
   <div class="toast" id="toast"></div>
 
   <script>
-    const CATEGORIES = ["همه", "نگارش", "تصویر", "کدنویسی", "صوت", "سازمانی"];
-
     const PRODUCTS = [
       {
         id: "nevisa",
@@ -584,6 +582,36 @@
       }
     ];
 
+    let catalog = PRODUCTS;
+    const API = (location.protocol === "file:" || location.port !== "4000")
+      ? "http://localhost:4000"
+      : "";
+
+    async function api(path, options = {}) {
+      const res = await fetch(API + path, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "خطای سرور");
+      return data;
+    }
+
+    function mapLicense(lic) {
+      return {
+        id: lic.id,
+        productId: lic.productId,
+        name: lic.productName,
+        plan: lic.planLabel,
+        months: lic.months,
+        key: lic.key,
+        buyer: lic.buyerName,
+        email: lic.buyerEmail,
+        createdAt: new Date(lic.createdAt).getTime(),
+        expiresAt: new Date(lic.expiresAt).getTime()
+      };
+    }
+
     const db = {
       load() {
         try {
@@ -620,7 +648,11 @@
     }
 
     function product(id) {
-      return PRODUCTS.find((p) => p.id === id);
+      return catalog.find((p) => p.id === id);
+    }
+
+    function categories() {
+      return ["همه", ...new Set(catalog.map((p) => p.category))];
     }
 
     function planOf(p, planId) {
@@ -628,7 +660,7 @@
     }
 
     function filtered() {
-      return PRODUCTS.filter((p) => ui.category === "همه" || p.category === ui.category)
+      return catalog.filter((p) => ui.category === "همه" || p.category === ui.category)
         .filter((p) => {
           if (!ui.query) return true;
           const q = ui.query.toLowerCase();
@@ -656,42 +688,36 @@
     function cartTotal() {
       return state.cart.reduce((sum, item) => {
         const p = product(item.productId);
+        if (!p) return sum;
         const plan = planOf(p, item.planId);
         return sum + plan.price * item.qty;
       }, 0);
     }
 
-    function makeKey() {
-      const chunk = () => Math.random().toString(36).slice(2, 6).toUpperCase();
-      return `AI-${chunk()}-${chunk()}-${chunk()}-${chunk()}`;
-    }
-
-    function checkout(buyer) {
-      const now = Date.now();
-      state.cart.forEach((item) => {
-        const p = product(item.productId);
-        const plan = planOf(p, item.planId);
-        for (let i = 0; i < item.qty; i += 1) {
-          state.licenses.unshift({
-            id: "lic-" + Math.random().toString(36).slice(2, 9),
-            productId: p.id,
-            name: p.name,
-            plan: plan.label,
-            months: plan.months,
-            key: makeKey(),
-            buyer: buyer.name,
-            email: buyer.email,
-            createdAt: now,
-            expiresAt: now + plan.months * 30 * 24 * 60 * 60 * 1000
-          });
-        }
-      });
-      state.cart = [];
-      persist();
-      ui.page = "licenses";
-      closeCart();
-      render();
-      toast("خرید انجام شد. لایسنس‌ها صادر شدند");
+    async function checkout(buyer) {
+      try {
+        const data = await api("/api/orders", {
+          method: "POST",
+          body: JSON.stringify({
+            buyer,
+            items: state.cart.map((item) => ({
+              productId: item.productId,
+              planId: item.planId,
+              qty: item.qty
+            }))
+          })
+        });
+        const licenses = (data.licenses || []).map(mapLicense);
+        state.licenses = [...licenses, ...state.licenses];
+        state.cart = [];
+        persist();
+        ui.page = "licenses";
+        closeCart();
+        render();
+        toast("خرید انجام شد. لایسنس‌ها از سرور صادر شدند");
+      } catch (err) {
+        toast(err.message || "اتصال به سرور برقرار نشد");
+      }
     }
 
     function escapeHtml(str) {
@@ -711,7 +737,7 @@
             <h1>لایسنس ابزارهای AI را سریع، قانونی و راست‌به‌چپ بخرید</h1>
             <p class="lead">از نویسندگی و تصویر تا کدنویسی و چت سازمانی. بعد از خرید، کلید لایسنس همان لحظه صادر می‌شود و در بخش «لایسنس‌های من» می‌ماند.</p>
             <div class="stat-row">
-              <div class="stat"><b>${PRODUCTS.length}</b><span>محصول فعال</span></div>
+              <div class="stat"><b>${catalog.length}</b><span>محصول فعال</span></div>
               <div class="stat"><b>${state.licenses.length}</b><span>لایسنس صادرشده</span></div>
               <div class="stat"><b>RTL</b><span>رابط کاملاً فارسی</span></div>
             </div>
@@ -726,7 +752,7 @@
           </div>
         </section>
         <div class="toolbar">
-          ${CATEGORIES.map((c) => `<button class="chip ${ui.category === c ? "active" : ""}" data-cat="${c}" type="button">${c}</button>`).join("")}
+          ${categories().map((c) => `<button class="chip ${ui.category === c ? "active" : ""}" data-cat="${c}" type="button">${c}</button>`).join("")}
         </div>
         ${items.length ? `<section class="grid">${items.map(cardHtml).join("")}</section>` : `<div class="empty">محصولی پیدا نشد.</div>`}
       `;
@@ -744,7 +770,7 @@
             <div class="price">از ${toman(plan.price)}</div>
             <div class="card-actions">
               <button class="primary" data-open="${p.id}" type="button">خرید لایسنس</button>
-              <button class="ghost" data-add="${p.id}" data-plan="m" type="button">افزودن</button>
+              <button class="ghost" data-add="${p.id}" data-plan="${p.plans[0]?.id || "m"}" type="button">افزودن</button>
             </div>
           </div>
         </article>
@@ -799,7 +825,11 @@
       `).join("");
       $("app").innerHTML = `
         <h2 class="page-title">لایسنس‌های من</h2>
-        <p class="muted" style="margin-bottom:16px">کلیدها روی همین مرورگر ذخیره می‌شوند.</p>
+        <p class="muted" style="margin-bottom:16px">پس از خرید، کلید از سرور صادر می‌شود. می‌توانید با ایمیل هم بازیابی کنید.</p>
+        <form class="panel" id="lookupForm" style="margin-bottom:16px;padding:14px">
+          <div class="field"><label>بازیابی با ایمیل خرید</label><input name="email" type="email" required placeholder="you@email.com" /></div>
+          <button class="primary" type="submit">دریافت لایسنس‌ها</button>
+        </form>
         <section class="licenses">${rows || `<div class="empty">هنوز لایسنسی نخریده‌اید.</div>`}</section>
       `;
     }
@@ -946,18 +976,41 @@
     });
 
     document.addEventListener("submit", (e) => {
-      if (e.target.id !== "checkoutForm") return;
-      e.preventDefault();
-      const data = new FormData(e.target);
-      checkout({
-        name: String(data.get("name")).trim(),
-        email: String(data.get("email")).trim(),
-        phone: String(data.get("phone")).trim()
-      });
+      if (e.target.id === "checkoutForm") {
+        e.preventDefault();
+        const data = new FormData(e.target);
+        checkout({
+          name: String(data.get("name")).trim(),
+          email: String(data.get("email")).trim(),
+          phone: String(data.get("phone")).trim()
+        });
+        return;
+      }
+      if (e.target.id === "lookupForm") {
+        e.preventDefault();
+        const email = String(new FormData(e.target).get("email") || "").trim();
+        api("/api/licenses/lookup?email=" + encodeURIComponent(email))
+          .then((data) => {
+            const incoming = (data.licenses || []).map(mapLicense);
+            const keys = new Set(state.licenses.map((l) => l.key));
+            incoming.forEach((item) => {
+              if (!keys.has(item.key)) state.licenses.unshift(item);
+            });
+            persist();
+            render();
+            toast(incoming.length ? "لایسنس‌ها بازیابی شد" : "لایسنسی برای این ایمیل نیست");
+          })
+          .catch((err) => toast(err.message || "اتصال به سرور برقرار نشد"));
+      }
     });
 
     persist();
-    render();
+    api("/api/products")
+      .then((data) => {
+        if (data.products?.length) catalog = data.products;
+      })
+      .catch(() => {})
+      .finally(render);
   </script>
 </body>
 </html>

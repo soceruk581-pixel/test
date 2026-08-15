@@ -1,0 +1,15 @@
+{
+  "name": "licenseyar",
+  "private": true,
+  "scripts": {
+    "install:all": "npm install --prefix backend && npm install --prefix admin",
+    "dev": "concurrently -n api,admin -c cyan,magenta \"npm run dev --prefix backend\" \"npm run dev --prefix admin\"",
+    "dev:api": "npm run dev --prefix backend",
+    "dev:admin": "npm run dev --prefix admin",
+    "test": "npm test --prefix backend",
+    "build": "npm run build --prefix admin"
+  },
+  "devDependencies": {
+    "concurrently": "^9.2.1"
+  }
+}
