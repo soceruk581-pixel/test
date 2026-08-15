@@ -1,0 +1,26 @@
+@import "tailwindcss";
+
+@theme inline {
+  --font-sans: "Vazirmatn", Tahoma, sans-serif;
+  --color-bg: #070b14;
+  --color-elev: #121a2d;
+  --color-line: #27344f;
+  --color-muted: #93a0bd;
+  --color-cyan: #3ee0c6;
+  --color-violet: #8b7cff;
+  --color-gold: #f5c16c;
+  --color-danger: #ff6b8a;
+}
+
+html,
+body {
+  background: var(--color-bg);
+  color: #eef3ff;
+}
+
+input,
+select,
+textarea,
+button {
+  font-family: inherit;
+}

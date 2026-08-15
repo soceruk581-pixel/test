@@ -1,0 +1,1016 @@
+<!DOCTYPE html>
+<html lang="fa" dir="rtl">
+<head>
+  <meta charset="UTF-8" />
+  <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+  <title>لایسنس‌یار | فروش لایسنس هوش مصنوعی</title>
+  <link rel="preconnect" href="https://fonts.googleapis.com" />
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
+  <link href="https://fonts.googleapis.com/css2?family=Vazirmatn:wght@400;500;600;700;800&display=swap" rel="stylesheet" />
+  <style>
+    :root {
+      --bg: #070b14;
+      --bg-2: #0d1424;
+      --elev: #121a2d;
+      --elev-2: #182238;
+      --line: #27344f;
+      --text: #eef3ff;
+      --muted: #93a0bd;
+      --cyan: #3ee0c6;
+      --cyan-2: #1bb8a4;
+      --violet: #8b7cff;
+      --gold: #f5c16c;
+      --danger: #ff6b8a;
+      --ok: #3ee0c6;
+      --shadow: 0 18px 50px rgba(0, 0, 0, 0.35);
+      --radius: 16px;
+    }
+
+    * { box-sizing: border-box; margin: 0; padding: 0; }
+
+    body {
+      font-family: Vazirmatn, Tahoma, sans-serif;
+      background:
+        radial-gradient(900px 420px at 100% -10%, rgba(139, 124, 255, 0.18), transparent 55%),
+        radial-gradient(700px 380px at -10% 20%, rgba(62, 224, 198, 0.12), transparent 50%),
+        var(--bg);
+      color: var(--text);
+      min-height: 100vh;
+    }
+
+    button, input, select, textarea {
+      font-family: inherit;
+    }
+
+    button { cursor: pointer; border: 0; }
+
+    img { max-width: 100%; display: block; }
+
+    .wrap {
+      width: min(1160px, calc(100% - 32px));
+      margin-inline: auto;
+    }
+
+    header {
+      position: sticky;
+      top: 0;
+      z-index: 30;
+      backdrop-filter: blur(16px);
+      background: rgba(7, 11, 20, 0.78);
+      border-bottom: 1px solid var(--line);
+    }
+
+    .nav {
+      display: flex;
+      align-items: center;
+      gap: 16px;
+      min-height: 72px;
+    }
+
+    .logo {
+      display: flex;
+      align-items: center;
+      gap: 10px;
+      background: none;
+      color: var(--text);
+      font-weight: 800;
+      font-size: 18px;
+      white-space: nowrap;
+    }
+
+    .mark {
+      width: 38px;
+      height: 38px;
+      border-radius: 12px;
+      display: grid;
+      place-items: center;
+      background: linear-gradient(135deg, var(--cyan), var(--violet));
+      color: #061018;
+      font-weight: 900;
+    }
+
+    .search {
+      flex: 1;
+    }
+
+    .search input,
+    .field input,
+    .field select,
+    .field textarea {
+      width: 100%;
+      background: var(--elev);
+      border: 1px solid var(--line);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 11px 14px;
+      outline: none;
+    }
+
+    .search input:focus,
+    .field input:focus,
+    .field select:focus,
+    .field textarea:focus {
+      border-color: var(--cyan);
+    }
+
+    .nav-actions {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+    }
+
+    .ghost, .primary, .icon-btn {
+      border-radius: 12px;
+      font-weight: 700;
+    }
+
+    .ghost {
+      background: transparent;
+      color: var(--text);
+      border: 1px solid var(--line);
+      padding: 9px 14px;
+    }
+
+    .ghost:hover, .icon-btn:hover { background: var(--elev); }
+
+    .primary {
+      background: linear-gradient(135deg, var(--cyan), var(--cyan-2));
+      color: #06201b;
+      padding: 10px 16px;
+    }
+
+    .primary:hover { filter: brightness(1.06); }
+
+    .icon-btn {
+      position: relative;
+      background: var(--elev);
+      color: var(--text);
+      border: 1px solid var(--line);
+      width: 44px;
+      height: 44px;
+    }
+
+    .badge {
+      position: absolute;
+      top: -6px;
+      left: -6px;
+      min-width: 18px;
+      height: 18px;
+      border-radius: 99px;
+      background: var(--violet);
+      color: #fff;
+      font-size: 11px;
+      display: grid;
+      place-items: center;
+      padding: 0 5px;
+    }
+
+    .hero {
+      display: grid;
+      grid-template-columns: 1.2fr 0.8fr;
+      gap: 28px;
+      align-items: center;
+      padding: 42px 0 18px;
+    }
+
+    .kicker {
+      color: var(--cyan);
+      font-weight: 700;
+      font-size: 13px;
+      margin-bottom: 10px;
+    }
+
+    h1 {
+      font-size: clamp(28px, 4vw, 46px);
+      line-height: 1.25;
+      margin-bottom: 12px;
+    }
+
+    .lead {
+      color: var(--muted);
+      font-size: 16px;
+      line-height: 1.9;
+      max-width: 56ch;
+    }
+
+    .hero-card {
+      background: linear-gradient(180deg, var(--elev), var(--bg-2));
+      border: 1px solid var(--line);
+      border-radius: 24px;
+      padding: 22px;
+      box-shadow: var(--shadow);
+    }
+
+    .stat-row {
+      display: grid;
+      grid-template-columns: 1fr 1fr 1fr;
+      gap: 10px;
+      margin-top: 18px;
+    }
+
+    .stat {
+      background: rgba(255,255,255,0.03);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+
+    .stat b { display: block; font-size: 18px; }
+    .stat span { color: var(--muted); font-size: 12px; }
+
+    .toolbar {
+      display: flex;
+      gap: 8px;
+      flex-wrap: wrap;
+      margin: 18px 0 16px;
+    }
+
+    .chip {
+      background: var(--elev);
+      color: var(--muted);
+      border: 1px solid var(--line);
+      border-radius: 999px;
+      padding: 8px 14px;
+      font-size: 13px;
+    }
+
+    .chip.active {
+      color: #06201b;
+      background: var(--cyan);
+      border-color: var(--cyan);
+    }
+
+    .grid {
+      display: grid;
+      grid-template-columns: repeat(3, 1fr);
+      gap: 16px;
+      padding-bottom: 48px;
+    }
+
+    .card {
+      background: var(--elev);
+      border: 1px solid var(--line);
+      border-radius: var(--radius);
+      overflow: hidden;
+      display: flex;
+      flex-direction: column;
+      min-height: 100%;
+    }
+
+    .card:hover { border-color: #3d4d72; transform: translateY(-2px); }
+    .card, .ghost, .primary, .icon-btn { transition: 0.18s ease; }
+
+    .cover {
+      height: 132px;
+      display: grid;
+      place-items: center;
+      font-size: 42px;
+    }
+
+    .card-body { padding: 16px; display: flex; flex-direction: column; gap: 8px; flex: 1; }
+    .cat { color: var(--violet); font-size: 12px; font-weight: 700; }
+    .card h3 { font-size: 18px; }
+    .card p { color: var(--muted); font-size: 13px; line-height: 1.8; flex: 1; }
+    .price { font-weight: 800; font-size: 18px; color: var(--gold); }
+    .card-actions { display: flex; gap: 8px; margin-top: 8px; }
+
+    .page-title { padding: 28px 0 8px; font-size: 28px; }
+    .muted { color: var(--muted); }
+
+    .detail {
+      display: grid;
+      grid-template-columns: 1.1fr 0.9fr;
+      gap: 20px;
+      padding: 28px 0 60px;
+    }
+
+    .panel {
+      background: var(--elev);
+      border: 1px solid var(--line);
+      border-radius: 20px;
+      padding: 22px;
+    }
+
+    .features { margin: 16px 0 0; padding-right: 18px; color: var(--muted); line-height: 2; }
+
+    .plans { display: grid; gap: 10px; margin: 16px 0; }
+    .plan {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      border: 1px solid var(--line);
+      background: var(--bg-2);
+      border-radius: 14px;
+      padding: 12px 14px;
+      color: inherit;
+      width: 100%;
+      text-align: right;
+    }
+    .plan.active { border-color: var(--cyan); box-shadow: inset 0 0 0 1px var(--cyan); }
+
+    .licenses { display: grid; gap: 12px; padding-bottom: 60px; }
+    .license {
+      display: grid;
+      grid-template-columns: 1fr auto;
+      gap: 12px;
+      align-items: center;
+      background: var(--elev);
+      border: 1px solid var(--line);
+      border-radius: 16px;
+      padding: 16px;
+    }
+    .key {
+      font-family: ui-monospace, SFMono-Regular, Menlo, Consolas, monospace;
+      background: var(--bg);
+      border: 1px dashed var(--line);
+      border-radius: 10px;
+      padding: 8px 10px;
+      letter-spacing: 0.6px;
+      margin-top: 8px;
+      direction: ltr;
+      text-align: left;
+    }
+
+    .drawer-bg, .toast {
+      position: fixed;
+      z-index: 40;
+    }
+
+    .drawer-bg {
+      inset: 0;
+      background: rgba(0,0,0,0.55);
+      display: none;
+    }
+    .drawer-bg.open { display: block; }
+
+    .drawer {
+      position: fixed;
+      top: 0;
+      left: 0;
+      height: 100%;
+      width: min(420px, 100%);
+      background: var(--bg-2);
+      border-left: 1px solid var(--line);
+      z-index: 50;
+      transform: translateX(-110%);
+      transition: transform 0.22s ease;
+      display: flex;
+      flex-direction: column;
+    }
+    .drawer.open { transform: none; }
+    .drawer header, .drawer-h {
+      display: flex;
+      justify-content: space-between;
+      align-items: center;
+      padding: 18px;
+      border-bottom: 1px solid var(--line);
+    }
+    .cart-items { padding: 16px; overflow: auto; flex: 1; display: grid; gap: 10px; }
+    .cart-item {
+      background: var(--elev);
+      border: 1px solid var(--line);
+      border-radius: 14px;
+      padding: 12px;
+    }
+    .qty {
+      display: flex;
+      align-items: center;
+      gap: 8px;
+      margin-top: 8px;
+    }
+    .qty button {
+      width: 28px;
+      height: 28px;
+      border-radius: 8px;
+      background: var(--bg);
+      color: var(--text);
+      border: 1px solid var(--line);
+    }
+    .cart-foot {
+      padding: 16px;
+      border-top: 1px solid var(--line);
+    }
+    .total { display: flex; justify-content: space-between; margin-bottom: 12px; font-weight: 800; }
+
+    .field { margin-bottom: 12px; }
+    .field label { display: block; margin-bottom: 6px; font-size: 13px; color: var(--muted); }
+
+    .empty {
+      text-align: center;
+      color: var(--muted);
+      padding: 48px 16px;
+    }
+
+    .toast {
+      bottom: 18px;
+      right: 18px;
+      background: #11352f;
+      border: 1px solid var(--cyan);
+      color: var(--text);
+      border-radius: 12px;
+      padding: 12px 14px;
+      display: none;
+      box-shadow: var(--shadow);
+    }
+    .toast.show { display: block; }
+
+    footer {
+      border-top: 1px solid var(--line);
+      color: var(--muted);
+      padding: 22px 0 28px;
+      font-size: 13px;
+    }
+
+    @media (max-width: 900px) {
+      .hero, .detail, .grid { grid-template-columns: 1fr; }
+      .nav { flex-wrap: wrap; padding: 10px 0; }
+      .search { order: 3; width: 100%; flex: 1 0 100%; }
+    }
+  </style>
+</head>
+<body>
+  <header>
+    <div class="wrap nav">
+      <button class="logo" id="goHome" type="button">
+        <span class="mark">AI</span>
+        لایسنس‌یار
+      </button>
+      <div class="search">
+        <input id="searchInput" type="search" placeholder="جستجوی لایسنس هوش مصنوعی..." />
+      </div>
+      <div class="nav-actions">
+        <button class="ghost" id="goLicenses" type="button">لایسنس‌های من</button>
+        <button class="icon-btn" id="openCart" type="button" aria-label="سبد خرید">
+          سبد
+          <span class="badge" id="cartCount">0</span>
+        </button>
+      </div>
+    </div>
+  </header>
+
+  <main class="wrap" id="app"></main>
+
+  <footer>
+    <div class="wrap">لایسنس‌یار — فروش لایسنس ابزارهای هوش مصنوعی. پرداخت نمایشی است. پنل مدیریت: پورت ۳۰۰۱</div>
+  </footer>
+
+  <div class="drawer-bg" id="drawerBg"></div>
+  <aside class="drawer" id="drawer">
+    <div class="drawer-h">
+      <strong>سبد خرید</strong>
+      <button class="ghost" id="closeCart" type="button">بستن</button>
+    </div>
+    <div class="cart-items" id="cartItems"></div>
+    <div class="cart-foot" id="cartFoot"></div>
+  </aside>
+
+  <div class="toast" id="toast"></div>
+
+  <script>
+    const PRODUCTS = [
+      {
+        id: "nevisa",
+        name: "نویسای هوشمند",
+        category: "نگارش",
+        icon: "✍️",
+        color: "#1d3b3a",
+        blurb: "تولید مقاله، ایمیل و کپشن با لحن فارسی طبیعی.",
+        features: ["خروجی راست‌به‌چپ فارسی", "قالب‌های محتوا", "بازنویسی و خلاصه‌سازی", "۳ کاربر همزمان"],
+        plans: [
+          { id: "m", label: "ماهانه", months: 1, price: 249000 },
+          { id: "q", label: "سه‌ماهه", months: 3, price: 629000 },
+          { id: "y", label: "سالانه", months: 12, price: 1990000 }
+        ]
+      },
+      {
+        id: "negarkhane",
+        name: "نگارخانه تصویر",
+        category: "تصویر",
+        icon: "🎨",
+        color: "#2a2044",
+        blurb: "ساخت تصویر، بنر و هویت بصری با مدل‌های تولیدی.",
+        features: ["کیفیت ۴K", "سبک‌های آماده", "حذف پس‌زمینه", "لایسنس تجاری"],
+        plans: [
+          { id: "m", label: "ماهانه", months: 1, price: 349000 },
+          { id: "q", label: "سه‌ماهه", months: 3, price: 899000 },
+          { id: "y", label: "سالانه", months: 12, price: 2890000 }
+        ]
+      },
+      {
+        id: "hamkar",
+        name: "همکار کدنویس",
+        category: "کدنویسی",
+        icon: "💻",
+        color: "#17324a",
+        blurb: "پیشنهاد کد، توضیح توابع و ساخت تست برای پروژه‌ها.",
+        features: ["پشتیبانی از ۲۰ زبان", "اتصال به VS Code", "بازبینی امنیتی", "۵ پروژه همزمان"],
+        plans: [
+          { id: "m", label: "ماهانه", months: 1, price: 390000 },
+          { id: "q", label: "سه‌ماهه", months: 3, price: 990000 },
+          { id: "y", label: "سالانه", months: 12, price: 3190000 }
+        ]
+      },
+      {
+        id: "seda",
+        name: "استودیو صدا",
+        category: "صوت",
+        icon: "🎙️",
+        color: "#3a2430",
+        blurb: "تبدیل متن به گفتار فارسی و دوبله هوش مصنوعی.",
+        features: ["۱۲ صدای فارسی", "کنترل احساس", "خروجی WAV/MP3", "استفاده تبلیغاتی"],
+        plans: [
+          { id: "m", label: "ماهانه", months: 1, price: 279000 },
+          { id: "q", label: "سه‌ماهه", months: 3, price: 729000 },
+          { id: "y", label: "سالانه", months: 12, price: 2290000 }
+        ]
+      },
+      {
+        id: "binish",
+        name: "بینش داده",
+        category: "سازمانی",
+        icon: "📊",
+        color: "#1d2b44",
+        blurb: "تحلیل فروش، گزارش خودکار و پیش‌بینی تقاضا.",
+        features: ["داشبورد فارسی", "اتصال اکسل", "هشدار هوشمند", "خروجی PDF"],
+        plans: [
+          { id: "m", label: "ماهانه", months: 1, price: 459000 },
+          { id: "q", label: "سه‌ماهه", months: 3, price: 1190000 },
+          { id: "y", label: "سالانه", months: 12, price: 3890000 }
+        ]
+      },
+      {
+        id: "motarjem",
+        name: "مترجم پرو",
+        category: "نگارش",
+        icon: "🌐",
+        color: "#14362d",
+        blurb: "ترجمه تخصصی با حفظ اصطلاحات کسب‌وکار.",
+        features: ["فارسی ⇄ انگلیسی", "حافظه ترجمه", "واژه‌نامه اختصاصی", "فایل Word و PDF"],
+        plans: [
+          { id: "m", label: "ماهانه", months: 1, price: 199000 },
+          { id: "q", label: "سه‌ماهه", months: 3, price: 519000 },
+          { id: "y", label: "سالانه", months: 12, price: 1690000 }
+        ]
+      },
+      {
+        id: "jalase",
+        name: "منشی جلسه",
+        category: "سازمانی",
+        icon: "📝",
+        color: "#2c2340",
+        blurb: "پیاده‌سازی جلسه، خلاصه تصمیم‌ها و تسک‌ها.",
+        features: ["تشخیص گوینده", "خروجی راست‌به‌چپ", "تقویم کارها", "امنیت سازمانی"],
+        plans: [
+          { id: "m", label: "ماهانه", months: 1, price: 329000 },
+          { id: "q", label: "سه‌ماهه", months: 3, price: 849000 },
+          { id: "y", label: "سالانه", months: 12, price: 2690000 }
+        ]
+      },
+      {
+        id: "chatorg",
+        name: "چت سازمانی",
+        category: "سازمانی",
+        icon: "🤖",
+        color: "#203246",
+        blurb: "چت‌بات دانش‌محور برای پشتیبانی مشتریان.",
+        features: ["دانش‌نامه داخلی", "ویجت سایت", "گزارش مکالمه", "۱۰ اپراتور"],
+        plans: [
+          { id: "m", label: "ماهانه", months: 1, price: 590000 },
+          { id: "q", label: "سه‌ماهه", months: 3, price: 1490000 },
+          { id: "y", label: "سالانه", months: 12, price: 4790000 }
+        ]
+      }
+    ];
+
+    let catalog = PRODUCTS;
+    const API = (location.protocol === "file:" || location.port !== "4000")
+      ? "http://localhost:4000"
+      : "";
+
+    async function api(path, options = {}) {
+      const res = await fetch(API + path, {
+        headers: { "Content-Type": "application/json", ...(options.headers || {}) },
+        ...options
+      });
+      const data = await res.json().catch(() => ({}));
+      if (!res.ok) throw new Error(data.error || "خطای سرور");
+      return data;
+    }
+
+    function mapLicense(lic) {
+      return {
+        id: lic.id,
+        productId: lic.productId,
+        name: lic.productName,
+        plan: lic.planLabel,
+        months: lic.months,
+        key: lic.key,
+        buyer: lic.buyerName,
+        email: lic.buyerEmail,
+        createdAt: new Date(lic.createdAt).getTime(),
+        expiresAt: new Date(lic.expiresAt).getTime()
+      };
+    }
+
+    const db = {
+      load() {
+        try {
+          return JSON.parse(localStorage.getItem("ai-license-shop")) || { cart: [], licenses: [] };
+        } catch {
+          return { cart: [], licenses: [] };
+        }
+      },
+      save(data) {
+        localStorage.setItem("ai-license-shop", JSON.stringify(data));
+      }
+    };
+
+    const state = Object.assign({ cart: [], licenses: [] }, db.load());
+    const ui = { page: "home", category: "همه", query: "", productId: null, planId: "m" };
+
+    const $ = (id) => document.getElementById(id);
+
+    function toman(n) {
+      return new Intl.NumberFormat("fa-IR").format(n) + " تومان";
+    }
+
+    function toast(msg) {
+      const el = $("toast");
+      el.textContent = msg;
+      el.classList.add("show");
+      clearTimeout(toast._t);
+      toast._t = setTimeout(() => el.classList.remove("show"), 2200);
+    }
+
+    function persist() {
+      db.save({ cart: state.cart, licenses: state.licenses });
+      $("cartCount").textContent = state.cart.reduce((s, i) => s + i.qty, 0);
+    }
+
+    function product(id) {
+      return catalog.find((p) => p.id === id);
+    }
+
+    function categories() {
+      return ["همه", ...new Set(catalog.map((p) => p.category))];
+    }
+
+    function planOf(p, planId) {
+      return p.plans.find((x) => x.id === planId) || p.plans[0];
+    }
+
+    function filtered() {
+      return catalog.filter((p) => ui.category === "همه" || p.category === ui.category)
+        .filter((p) => {
+          if (!ui.query) return true;
+          const q = ui.query.toLowerCase();
+          return (p.name + p.blurb + p.category).toLowerCase().includes(q);
+        });
+    }
+
+    function addToCart(productId, planId, qty = 1) {
+      const found = state.cart.find((i) => i.productId === productId && i.planId === planId);
+      if (found) found.qty += qty;
+      else state.cart.push({ productId, planId, qty });
+      persist();
+      toast("به سبد خرید اضافه شد");
+      renderCart();
+    }
+
+    function setQty(index, qty) {
+      if (qty <= 0) state.cart.splice(index, 1);
+      else state.cart[index].qty = qty;
+      persist();
+      renderCart();
+      if (ui.page === "checkout") render();
+    }
+
+    function cartTotal() {
+      return state.cart.reduce((sum, item) => {
+        const p = product(item.productId);
+        if (!p) return sum;
+        const plan = planOf(p, item.planId);
+        return sum + plan.price * item.qty;
+      }, 0);
+    }
+
+    async function checkout(buyer) {
+      try {
+        const data = await api("/api/orders", {
+          method: "POST",
+          body: JSON.stringify({
+            buyer,
+            items: state.cart.map((item) => ({
+              productId: item.productId,
+              planId: item.planId,
+              qty: item.qty
+            }))
+          })
+        });
+        const licenses = (data.licenses || []).map(mapLicense);
+        state.licenses = [...licenses, ...state.licenses];
+        state.cart = [];
+        persist();
+        ui.page = "licenses";
+        closeCart();
+        render();
+        toast("خرید انجام شد. لایسنس‌ها از سرور صادر شدند");
+      } catch (err) {
+        toast(err.message || "اتصال به سرور برقرار نشد");
+      }
+    }
+
+    function escapeHtml(str) {
+      return String(str)
+        .replaceAll("&", "&amp;")
+        .replaceAll("<", "&lt;")
+        .replaceAll(">", "&gt;")
+        .replaceAll('"', "&quot;");
+    }
+
+    function renderHome() {
+      const items = filtered();
+      $("app").innerHTML = `
+        <section class="hero">
+          <div>
+            <div class="kicker">فروشگاه لایسنس هوش مصنوعی</div>
+            <h1>لایسنس ابزارهای AI را سریع، قانونی و راست‌به‌چپ بخرید</h1>
+            <p class="lead">از نویسندگی و تصویر تا کدنویسی و چت سازمانی. بعد از خرید، کلید لایسنس همان لحظه صادر می‌شود و در بخش «لایسنس‌های من» می‌ماند.</p>
+            <div class="stat-row">
+              <div class="stat"><b>${catalog.length}</b><span>محصول فعال</span></div>
+              <div class="stat"><b>${state.licenses.length}</b><span>لایسنس صادرشده</span></div>
+              <div class="stat"><b>RTL</b><span>رابط کاملاً فارسی</span></div>
+            </div>
+          </div>
+          <div class="hero-card">
+            <div class="kicker">پیشنهاد روز</div>
+            <h3>بسته سالانه همکار کدنویس</h3>
+            <p class="lead">۳۲٪ صرفه‌جویی نسبت به خرید ماهانه، مناسب تیم‌های کوچک.</p>
+            <div style="margin-top:16px">
+              <button class="primary" data-open="hamkar" type="button">مشاهده لایسنس</button>
+            </div>
+          </div>
+        </section>
+        <div class="toolbar">
+          ${categories().map((c) => `<button class="chip ${ui.category === c ? "active" : ""}" data-cat="${c}" type="button">${c}</button>`).join("")}
+        </div>
+        ${items.length ? `<section class="grid">${items.map(cardHtml).join("")}</section>` : `<div class="empty">محصولی پیدا نشد.</div>`}
+      `;
+    }
+
+    function cardHtml(p) {
+      const plan = p.plans[0];
+      return `
+        <article class="card">
+          <div class="cover" style="background:${p.color}">${p.icon}</div>
+          <div class="card-body">
+            <div class="cat">${p.category}</div>
+            <h3>${p.name}</h3>
+            <p>${p.blurb}</p>
+            <div class="price">از ${toman(plan.price)}</div>
+            <div class="card-actions">
+              <button class="primary" data-open="${p.id}" type="button">خرید لایسنس</button>
+              <button class="ghost" data-add="${p.id}" data-plan="${p.plans[0]?.id || "m"}" type="button">افزودن</button>
+            </div>
+          </div>
+        </article>
+      `;
+    }
+
+    function renderDetail() {
+      const p = product(ui.productId);
+      if (!p) {
+        ui.page = "home";
+        renderHome();
+        return;
+      }
+      const plan = planOf(p, ui.planId);
+      $("app").innerHTML = `
+        <button class="ghost" id="backHome" type="button" style="margin-top:22px">بازگشت به فروشگاه</button>
+        <section class="detail">
+          <div class="panel">
+            <div class="cover" style="background:${p.color};border-radius:16px;margin-bottom:16px">${p.icon}</div>
+            <div class="cat">${p.category}</div>
+            <h1 style="font-size:32px;margin:8px 0">${p.name}</h1>
+            <p class="lead">${p.blurb}</p>
+            <ul class="features">${p.features.map((f) => `<li>${f}</li>`).join("")}</ul>
+          </div>
+          <div class="panel">
+            <h3>انتخاب دوره لایسنس</h3>
+            <div class="plans">
+              ${p.plans.map((pl) => `
+                <button class="plan ${ui.planId === pl.id ? "active" : ""}" data-plan-pick="${pl.id}" type="button">
+                  <span>${pl.label}<br><small class="muted">${pl.months} ماه اعتبار</small></span>
+                  <strong>${toman(pl.price)}</strong>
+                </button>
+              `).join("")}
+            </div>
+            <p class="price" style="margin-bottom:14px">${toman(plan.price)}</p>
+            <button class="primary" data-add="${p.id}" data-plan="${plan.id}" type="button" style="width:100%">افزودن به سبد</button>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderLicenses() {
+      const rows = state.licenses.map((lic) => `
+        <article class="license">
+          <div>
+            <strong>${escapeHtml(lic.name)}</strong>
+            <div class="muted">${lic.plan} • برای ${escapeHtml(lic.buyer)} • تا ${new Date(lic.expiresAt).toLocaleDateString("fa-IR")}</div>
+            <div class="key">${lic.key}</div>
+          </div>
+          <button class="ghost" data-copy="${lic.key}" type="button">کپی کلید</button>
+        </article>
+      `).join("");
+      $("app").innerHTML = `
+        <h2 class="page-title">لایسنس‌های من</h2>
+        <p class="muted" style="margin-bottom:16px">پس از خرید، کلید از سرور صادر می‌شود. می‌توانید با ایمیل هم بازیابی کنید.</p>
+        <form class="panel" id="lookupForm" style="margin-bottom:16px;padding:14px">
+          <div class="field"><label>بازیابی با ایمیل خرید</label><input name="email" type="email" required placeholder="you@email.com" /></div>
+          <button class="primary" type="submit">دریافت لایسنس‌ها</button>
+        </form>
+        <section class="licenses">${rows || `<div class="empty">هنوز لایسنسی نخریده‌اید.</div>`}</section>
+      `;
+    }
+
+    function renderCheckout() {
+      if (!state.cart.length) {
+        ui.page = "home";
+        renderHome();
+        toast("سبد خرید خالی است");
+        return;
+      }
+      $("app").innerHTML = `
+        <h2 class="page-title">تسویه حساب</h2>
+        <section class="detail">
+          <form class="panel" id="checkoutForm">
+            <div class="field"><label>نام و نام خانوادگی</label><input name="name" required /></div>
+            <div class="field"><label>ایمیل</label><input name="email" type="email" required /></div>
+            <div class="field"><label>موبایل</label><input name="phone" required /></div>
+            <p class="muted" style="margin:8px 0 16px">پرداخت این نسخه نمایشی است. بعد از تأیید، کلید لایسنس فوری ساخته می‌شود.</p>
+            <button class="primary" type="submit">پرداخت و صدور لایسنس</button>
+          </form>
+          <div class="panel">
+            <h3>خلاصه سفارش</h3>
+            <div style="margin-top:12px;display:grid;gap:10px">
+              ${state.cart.map((item) => {
+                const p = product(item.productId);
+                const plan = planOf(p, item.planId);
+                return `<div class="cart-item"><strong>${p.name}</strong><div class="muted">${plan.label} × ${item.qty}</div><div>${toman(plan.price * item.qty)}</div></div>`;
+              }).join("")}
+            </div>
+            <div class="total" style="margin-top:16px"><span>جمع کل</span><span>${toman(cartTotal())}</span></div>
+          </div>
+        </section>
+      `;
+    }
+
+    function renderCart() {
+      if (!state.cart.length) {
+        $("cartItems").innerHTML = `<div class="empty">سبد خرید خالی است.</div>`;
+        $("cartFoot").innerHTML = "";
+        return;
+      }
+      $("cartItems").innerHTML = state.cart.map((item, index) => {
+        const p = product(item.productId);
+        const plan = planOf(p, item.planId);
+        return `
+          <div class="cart-item">
+            <strong>${p.name}</strong>
+            <div class="muted">${plan.label} — ${toman(plan.price)}</div>
+            <div class="qty">
+              <button data-qty="${index}" data-next="${item.qty - 1}" type="button">−</button>
+              <span>${item.qty}</span>
+              <button data-qty="${index}" data-next="${item.qty + 1}" type="button">+</button>
+            </div>
+          </div>
+        `;
+      }).join("");
+      $("cartFoot").innerHTML = `
+        <div class="total"><span>جمع</span><span>${toman(cartTotal())}</span></div>
+        <button class="primary" id="goCheckout" type="button" style="width:100%">ادامه خرید</button>
+      `;
+    }
+
+    function render() {
+      persist();
+      if (ui.page === "detail") renderDetail();
+      else if (ui.page === "licenses") renderLicenses();
+      else if (ui.page === "checkout") renderCheckout();
+      else renderHome();
+      renderCart();
+    }
+
+    function openCart() {
+      $("drawer").classList.add("open");
+      $("drawerBg").classList.add("open");
+    }
+    function closeCart() {
+      $("drawer").classList.remove("open");
+      $("drawerBg").classList.remove("open");
+    }
+
+    document.addEventListener("click", (e) => {
+      const cat = e.target.closest("[data-cat]");
+      if (cat) {
+        ui.category = cat.dataset.cat;
+        ui.page = "home";
+        render();
+        return;
+      }
+      const open = e.target.closest("[data-open]");
+      if (open) {
+        ui.page = "detail";
+        ui.productId = open.dataset.open;
+        ui.planId = "m";
+        render();
+        return;
+      }
+      const add = e.target.closest("[data-add]");
+      if (add) {
+        addToCart(add.dataset.add, add.dataset.plan || "m");
+        return;
+      }
+      const pick = e.target.closest("[data-plan-pick]");
+      if (pick) {
+        ui.planId = pick.dataset.planPick;
+        render();
+        return;
+      }
+      const qty = e.target.closest("[data-qty]");
+      if (qty) {
+        setQty(Number(qty.dataset.qty), Number(qty.dataset.next));
+        return;
+      }
+      const copy = e.target.closest("[data-copy]");
+      if (copy) {
+        navigator.clipboard.writeText(copy.dataset.copy).then(
+          () => toast("کلید کپی شد"),
+          () => toast("کپی پشتیبانی نشد")
+        );
+      }
+    });
+
+    $("goHome").onclick = () => { ui.page = "home"; ui.category = "همه"; ui.query = ""; $("searchInput").value = ""; render(); };
+    $("goLicenses").onclick = () => { ui.page = "licenses"; closeCart(); render(); };
+    $("openCart").onclick = openCart;
+    $("closeCart").onclick = closeCart;
+    $("drawerBg").onclick = closeCart;
+    $("searchInput").addEventListener("input", (e) => {
+      ui.query = e.target.value.trim();
+      ui.page = "home";
+      render();
+    });
+
+    document.addEventListener("click", (e) => {
+      if (e.target.id === "backHome") {
+        ui.page = "home";
+        render();
+      }
+      if (e.target.id === "goCheckout") {
+        ui.page = "checkout";
+        closeCart();
+        render();
+      }
+    });
+
+    document.addEventListener("submit", (e) => {
+      if (e.target.id === "checkoutForm") {
+        e.preventDefault();
+        const data = new FormData(e.target);
+        checkout({
+          name: String(data.get("name")).trim(),
+          email: String(data.get("email")).trim(),
+          phone: String(data.get("phone")).trim()
+        });
+        return;
+      }
+      if (e.target.id === "lookupForm") {
+        e.preventDefault();
+        const email = String(new FormData(e.target).get("email") || "").trim();
+        api("/api/licenses/lookup?email=" + encodeURIComponent(email))
+          .then((data) => {
+            const incoming = (data.licenses || []).map(mapLicense);
+            const keys = new Set(state.licenses.map((l) => l.key));
+            incoming.forEach((item) => {
+              if (!keys.has(item.key)) state.licenses.unshift(item);
+            });
+            persist();
+            render();
+            toast(incoming.length ? "لایسنس‌ها بازیابی شد" : "لایسنسی برای این ایمیل نیست");
+          })
+          .catch((err) => toast(err.message || "اتصال به سرور برقرار نشد"));
+      }
+    });
+
+    persist();
+    api("/api/products")
+      .then((data) => {
+        if (data.products?.length) catalog = data.products;
+      })
+      .catch(() => {})
+      .finally(render);
+  </script>
+</body>
+</html>
